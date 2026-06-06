@@ -1,0 +1,54 @@
+# ── Compiled binaries ─────────────────────────────────────────────────────
+Gadget2-2d/Gadget2-2d
+Gadget2-2d/Gadget2-serial
+Gadget2-2d-MPI/Gadget2-2d
+Gadget2-serial/Gadget2-serial
+
+# ── Excluded source trees ──────────────────────────────────────────────────
+Gadget-2.0.7/
+Gadget2-2d/
+Gadget2-serial/
+nbody2d/
+gadget-2.0.7.tar.gz
+
+# ── Build artifacts ────────────────────────────────────────────────────────
+*.o
+*.so
+*~
+*.swp
+*.swo
+Gadget2-2d-MPI/html/
+Gadget2-2d-MPI/particles*.dat
+
+# ── Python ────────────────────────────────────────────────────────────────
+*.pyc
+__pycache__/
+.ipynb_checkpoints/
+ICs/test_run/
+
+# ── IC and snapshot data files ─────────────────────────────────────────────
+*.dat
+*.npz
+
+# ── Gadget run output ──────────────────────────────────────────────────────
+snap_*
+restart.*
+*.param-usedvalues
+timings.txt
+cpu.txt
+energy.txt
+info.txt
+
+# ── Output and plot directories ────────────────────────────────────────────
+output*/
+plots*/
+
+# ── Specific run directories ───────────────────────────────────────────────
+run_100mpc/
+run_256mpc/
+
+# ── Logs ──────────────────────────────────────────────────────────────────
+*.log
+
+# ── Claude Code local settings ────────────────────────────────────────────
+.claude/

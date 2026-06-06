@@ -1,0 +1,97 @@
+%  2D N-body test run for Gadget2-2d-MPI
+%  32x32 = 1024 dark matter particles, periodic box, G=1 units
+
+%  Input / output files
+InitCondFile          test_run/ic_2d.dat
+OutputDir             test_run/output/
+
+EnergyFile            energy.txt
+InfoFile              info.txt
+TimingsFile           timings.txt
+CpuFile               cpu.txt
+RestartFile           restart
+SnapshotFileBase      snapshot
+
+OutputListFilename    test_run/outputs.txt
+
+%  CPU time limit
+TimeLimitCPU          3600
+ResubmitOn            0
+ResubmitCommand       none
+
+%  Code options
+ICFormat              1
+SnapFormat            1
+ComovingIntegrationOn 0
+
+TypeOfTimestepCriterion  0
+OutputListOn             1
+PeriodicBoundariesOn     1
+
+%  Run parameters (non-comoving: TimeBegin/Max are physical time)
+TimeBegin             0.0
+TimeMax               0.5
+
+Omega0                0.0
+OmegaLambda           0.0
+OmegaBaryon           0.0
+HubbleParam           1.0
+BoxSize               1.0
+
+%  Output times
+TimeBetSnapshot       0.1
+TimeOfFirstSnapshot   0.0
+
+CpuTimeBetRestartFile    3600.0
+TimeBetStatistics         0.05
+
+NumFilesPerSnapshot       1
+NumFilesWrittenInParallel 1
+
+%  Time integration accuracy
+ErrTolIntAccuracy         0.025
+MaxRMSDisplacementFac     0.2
+CourantFac                0.15
+MaxSizeTimestep           0.02
+MinSizeTimestep           0.0
+
+%  Tree algorithm / force accuracy
+ErrTolTheta               0.5
+TypeOfOpeningCriterion    1
+ErrTolForceAcc            0.005
+TreeDomainUpdateFrequency 0.1
+
+%  SPH (not used for pure N-body, but required fields)
+DesNumNgb                 16
+MaxNumNgbDeviation        2
+ArtBulkViscConst          0.8
+InitGasTemp               0.0
+MinGasTemp                0.0
+
+%  Memory
+PartAllocFactor           1.6
+TreeAllocFactor           0.8
+BufferSize                30
+
+%  Units: G=1, Length=1, Mass=1
+UnitLength_in_cm          1.0
+UnitMass_in_g             1.0
+UnitVelocity_in_cm_per_s  1.0
+GravityConstantInternal   1.0
+
+%  Softening lengths (5% of mean inter-particle spacing = 0.05/32 ≈ 0.0016)
+MinGasHsmlFractional      0.25
+
+SofteningGas       0.0
+SofteningHalo      0.005
+SofteningDisk      0.0
+SofteningBulge     0.0
+SofteningStars     0.0
+SofteningBndry     0.0
+
+SofteningGasMaxPhys    0.0
+SofteningHaloMaxPhys   0.005
+SofteningDiskMaxPhys   0.0
+SofteningBulgeMaxPhys  0.0
+SofteningStarsMaxPhys  0.0
+SofteningBndryMaxPhys  0.0

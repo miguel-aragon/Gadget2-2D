@@ -1,0 +1,88 @@
+%--- Gadget-2D  LCDM  50.0 Mpc  256^2  (twin run) ---
+
+InitCondFile              /EDC/maragon/DATA_ALL/CODES/CLAUDE/gadget-2d/run_twin_50mpc/twin_ic_gadget.dat
+OutputDir                 /EDC/maragon/DATA_ALL/CODES/CLAUDE/gadget-2d/run_twin_50mpc/output_gadget
+SnapshotFileBase          snap
+EnergyFile                energy.txt
+InfoFile                  info.txt
+TimingsFile               timings.txt
+CpuFile                   cpu.txt
+RestartFile               restart
+
+ICFormat                  1
+SnapFormat                1
+
+%--- Cosmology
+ComovingIntegrationOn     1
+Omega0                    0.3111
+OmegaBaryon               0.049
+OmegaLambda               0.6889
+HubbleParam               0.676600
+BoxSize                   50.0
+
+%--- Time integration
+TimeBegin                 0.02
+TimeMax                   1.0
+TimeBetSnapshot           1.1
+TimeOfFirstSnapshot       0.04
+OutputListOn              1
+OutputListFilename        /EDC/maragon/DATA_ALL/CODES/CLAUDE/gadget-2d/run_twin_50mpc/output_times.txt
+TimeBetStatistics         0.05
+
+CpuTimeBetRestartFile     3600
+TimeLimitCPU              86400
+
+%--- Force accuracy
+ErrTolTheta               0.5
+TypeOfOpeningCriterion    1
+ErrTolForceAcc            0.002
+TreeDomainUpdateFrequency 0.05
+
+%--- Timestep
+TypeOfTimestepCriterion   0
+ErrTolIntAccuracy         0.025
+MaxSizeTimestep           0.05
+MinSizeTimestep           0.0
+MaxRMSDisplacementFac     0.2
+
+%--- Memory
+PartAllocFactor           1.5
+TreeAllocFactor           0.8
+BufferSize                64
+
+%--- Output
+NumFilesPerSnapshot       1
+NumFilesWrittenInParallel 1
+
+%--- Gravity
+GravityConstantInternal   0
+
+UnitLength_in_cm          3.085678e+24
+UnitMass_in_g             1.989000e+43
+UnitVelocity_in_cm_per_s  1.000000e+05
+
+%--- Softening (~0.0049 Mpc = L/(40N))
+SofteningGas              0.0
+SofteningHalo             0.004883
+SofteningDisk             0.0
+SofteningBulge            0.0
+SofteningStars            0.0
+SofteningBndry            0.0
+SofteningGasMaxPhys       0.0
+SofteningHaloMaxPhys      0.004883
+SofteningDiskMaxPhys      0.0
+SofteningBulgeMaxPhys     0.0
+SofteningStarsMaxPhys     0.0
+SofteningBndryMaxPhys     0.0
+
+%--- SPH (unused)
+DesNumNgb                 33
+MaxNumNgbDeviation        2
+ArtBulkViscConst          0.8
+CourantFac                0.15
+InitGasTemp               0.0
+MinGasTemp                0.0
+MinGasHsmlFractional      0.1
+PeriodicBoundariesOn      1
+ResubmitOn                0
+ResubmitCommand           none
