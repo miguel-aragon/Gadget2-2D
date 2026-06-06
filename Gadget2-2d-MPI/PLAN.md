@@ -14,8 +14,8 @@
 - Base folder: Gadget2-2d-MPI/ (copy of Gadget-2.0.7/Gadget2/)
 
 **Reference docs:**
-- `../Gadget2-2d/CONVERSION_LLM.md` — detailed per-file change log
-- `../Gadget2-2d/CONVERSION_PHYSICS.md` — physics rationale
+- `CONVERSION_LLM.md` — detailed per-file change log (serial conversion; MPI changes documented in this file)
+- `CONVERSION_PHYSICS.md` — physics rationale
 
 ---
 
