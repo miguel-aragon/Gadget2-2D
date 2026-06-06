@@ -29,10 +29,6 @@ visible large-scale structure at σ₈=10.
 ## Repository structure
 
 ```
-Gadget2-2d/           Serial 2D code (single process). Validated.
-  CONVERSION_LLM.md     Complete per-file change log from Gadget-2.0.7
-  CONVERSION_PHYSICS.md Physics rationale: 2D gravity, quadtree, Morton curve
-
 Gadget2-2d-MPI/       MPI 2D code (production). Full MPI parallelism.
   PLAN.md               15-step conversion log with all bugs found and fixed
   test_run/             Small non-comoving 2D test (32² particles) for development
@@ -54,9 +50,6 @@ https://wwwmpa.mpa-garching.mpg.de/gadget/.
 ---
 
 ## Dependencies
-
-**Gadget2-2d (serial):**
-- gcc, GSL, FFTW3
 
 **Gadget2-2d-MPI:**
 - mpicc (OpenMPI or MPICH), GSL
@@ -82,10 +75,7 @@ tree-PM force split scale `Asmth = 1.25 × BoxSize / PMGRID`.
 Rule of thumb: `Asmth ≈ 2.5 × mean_particle_separation`.
 
 ```bash
-# Serial 2D code
-cd Gadget2-2d && make -j4
-
-# MPI 2D code — edit Makefile to set PMGRID before compiling
+# Edit Makefile to set PMGRID before compiling:
 # OPT += -DPMGRID=512    (50–100 Mpc boxes)
 # OPT += -DPMGRID=1024   (256 Mpc boxes)
 cd Gadget2-2d-MPI && make -j32

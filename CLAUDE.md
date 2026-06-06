@@ -86,29 +86,11 @@ with open(fname, 'rb') as f:
 
 ## Directory structure
 
-### `Gadget-2.0.7/`
-Unmodified upstream Gadget-2.0.7 source. **Do not edit.** Used only as reference when
-tracing what was changed in the 2D conversions. Contains the original 3D MPI SPH+N-body
-code by Springel (2005).
-
-### `Gadget2-2d/`
-**Serial 2D N-body code** (single process). Derived from `Gadget2-serial/` by converting
-all 3D physics to 2D. Fully working and validated. Used for initial development and
-smaller test runs. Binary: `Gadget2-2d/Gadget2-2d`.
-
-Key files:
-- `CONVERSION_LLM.md` — complete per-file change log for reproducing the 3D→2D conversion
-- `CONVERSION_PHYSICS.md` — physics rationale: why 2D gravity changes, quadtree, Morton curve
-- `mpi_stub.h` — makes MPI calls no-ops for single-process compilation
-- `Gadget2-serial` — symlink to serial binary (convenience)
-
-Makefile flags: `-DPERIODIC -DUNEQUALSOFTENINGS -DPEANOHILBERT -DWALLCLOCK -DPMGRID=256`
-
 ### `Gadget2-2d-MPI/`
 **Production MPI 2D N-body code.** Full MPI parallelism from Gadget-2.0.7 + 2D physics.
 This is the code to use for all production runs. Binary: `Gadget2-2d-MPI/Gadget2-2d`.
 
-Key design choices vs serial:
+Key design choices:
 - PM uses serial FFTW per rank (each rank computes full PMGRID² FFT), density gathered
   via MPI_Allreduce. FFTW-MPI was tried but had correctness bugs with >1 rank — reverted.
 - FFTW3 local install at `~/Libraries/fftw3-install/`; Makefile has rpath set.
